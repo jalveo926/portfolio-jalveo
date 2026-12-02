@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { aquaSenseProject, featuredProjects } from './projects/projects.data';
+import { aquaSenseProject, featuredProjects, portfolioProject } from './projects/projects.data';
 
 export const routes: Routes = [
   {
@@ -19,7 +19,7 @@ export const routes: Routes = [
         data: { titleInSpanish: 'Proyectos | Jesús Alveo' },
         loadComponent: () => import('./projects/project-catalog').then((page) => page.ProjectCatalog),
       },
-      ...featuredProjects.map((project) => ({
+      ...[...featuredProjects, portfolioProject].map((project) => ({
         path: project.path.split('/').at(-1),
         title: `${project.name} | Jesús Alveo`,
         data: { project },

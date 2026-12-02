@@ -155,8 +155,68 @@ export const aquaSenseProject = {
   },
 } satisfies Project;
 
+export const portfolioProject: ProjectCase = {
+  name: 'Portfolio',
+  category: 'Frontend development',
+  summary:
+    'A bilingual Angular portfolio with a project catalog, technical case studies, and a theme preference that persists across visits.',
+  stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Angular Router', 'Vitest'],
+  source: 'https://github.com/jalveo926/portfolio-jalveo',
+  path: '/projects/portfolio',
+  problem:
+    'A repository list shows where the code lives. I built this site to help visitors understand what each project does, find technical details, and open the source from the same page.',
+  workflow: [
+    {
+      title: 'Browse the catalog',
+      description: 'Scan short summaries and technology lists, then open a case study or go directly to GitHub.',
+    },
+    {
+      title: 'Read a case study',
+      description: 'See the problem, how the project works, and a technical decision backed by a source link. Continue to another project from the case page.',
+    },
+    {
+      title: 'Choose language and theme',
+      description: 'Switch between English and Spanish and choose light or dark mode. Browser storage keeps those choices for the next visit.',
+    },
+  ],
+  technicalDetail: {
+    title: 'Lazy-loaded pages and reusable case studies',
+    description:
+      'Angular Router loads page components on demand. A shared case-study component renders typed bilingual content, so adding a project can reuse the same layout and navigation. Vitest covers route navigation and preference changes.',
+    label: 'Explore the Angular routes',
+    url: 'https://github.com/jalveo926/portfolio-jalveo/blob/main/src/app/app.routes.ts',
+  },
+  spanish: {
+    category: 'Desarrollo frontend',
+    summary:
+      'Portafolio bilingüe en Angular con un catálogo de proyectos, casos de estudio técnicos y una preferencia de tema que se conserva entre visitas.',
+    problem:
+      'Una lista de repositorios indica dónde está el código. Construí este sitio para que puedas entender qué hace cada proyecto, encontrar detalles técnicos y abrir su código desde la misma página.',
+    workflow: [
+      {
+        title: 'Explora el catálogo',
+        description: 'Consulta los resúmenes y las tecnologías, y abre un caso de estudio o visita GitHub directamente.',
+      },
+      {
+        title: 'Lee un caso de estudio',
+        description: 'Conoce el problema, cómo funciona el proyecto y una decisión técnica respaldada por un enlace al código. Desde el caso puedes pasar a otro proyecto.',
+      },
+      {
+        title: 'Elige el idioma y el tema',
+        description: 'Alterna entre inglés y español y elige el modo claro u oscuro. El navegador guarda tus preferencias para la próxima visita.',
+      },
+    ],
+    technicalDetail: {
+      title: 'Carga bajo demanda y casos de estudio reutilizables',
+      description:
+        'Angular Router carga los componentes cuando se abren sus páginas. Un componente común muestra contenido bilingüe tipado, así cada proyecto puede reutilizar el diseño y la navegación. Vitest verifica las rutas y los cambios de preferencias.',
+      label: 'Ver las rutas de Angular',
+    },
+  },
+};
+
 export const featuredProjects = [walletHub, checkIn];
-export const caseStudies = [...featuredProjects, aquaSenseProject];
+export const caseStudies = [...featuredProjects, aquaSenseProject, portfolioProject];
 
 export const additionalProjects: readonly Project[] = [
   {

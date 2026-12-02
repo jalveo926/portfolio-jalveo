@@ -68,9 +68,13 @@ describe('App', () => {
       'WalletHub',
       'CheckIN',
       'AquaSense',
+      'Portfolio',
       'Weather API',
       '.NET Authentication Starter',
     ]);
+
+    await harness.navigateByUrl('/projects/portfolio');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Portfolio');
   });
 
   it('keeps the selected language across pages and links both certificates', async () => {
@@ -104,6 +108,10 @@ describe('App', () => {
       'https://www.coursera.org/account/accomplishments/specialization/YOBMZW72NRO7',
       'https://www.udemy.com/certificate/UC-87cf9a24-1e78-4602-bd44-2258a9758a64/',
     ]);
+    const portfolioStack = page.querySelector('[aria-labelledby="portfolio-stack-title"]');
+    expect(portfolioStack?.textContent).toContain('Tecnologías de este portafolio');
+    expect(portfolioStack?.textContent).toContain('Tailwind CSS');
+    expect(portfolioStack?.querySelector('a')?.getAttribute('href')).toBe('/projects/portfolio');
   });
 
   it('follows system theme changes until the visitor switches themes manually', async () => {

@@ -94,3 +94,16 @@
     </div>
   </section>
 </div>
+
+<section class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-accent/20 py-6"
+  aria-labelledby="portfolio-stack-title">
+  <div>
+    <h2 id="portfolio-stack-title" class="text-sm font-semibold text-ink">{{ text.portfolioStack }}</h2>
+    <ul class="mt-2 flex flex-wrap gap-2" role="list">
+      @for (technology of portfolio.stack; track technology) {
+        <li class="rounded-md bg-mist px-2.5 py-1 text-sm text-accent">{{ technology }}</li>
+      }
+    </ul>
+  </div>
+  <a class="text-link text-sm font-semibold" [routerLink]="portfolio.path">{{ text.viewPortfolio }}</a>
+</section>

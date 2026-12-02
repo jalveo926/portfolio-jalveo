@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../language';
 import { ProjectGrid } from '../projects/project-grid';
-import { featuredProjects } from '../projects/projects.data';
+import { featuredProjects, portfolioProject } from '../projects/projects.data';
 
 const homeCopy = {
   en: {
@@ -16,6 +16,8 @@ const homeCopy = {
     explore: 'Explore',
     aquaSense: 'an ESP32 and FastAPI case study on water-level monitoring.',
     about: 'About',
+    portfolioStack: 'Technologies used on this site',
+    viewPortfolio: 'View this portfolio as a project',
     biography: 'I study Software Development and Management at the Technological University of Panama (UTP) and have experience at the Panama Canal Authority (ACP).',
     contact: 'Contact',
     downloadCv: 'Download CV',
@@ -46,6 +48,8 @@ const homeCopy = {
     explore: 'Explora',
     aquaSense: 'un caso de estudio sobre monitoreo del nivel de agua con ESP32 y FastAPI.',
     about: 'Acerca de mí',
+    portfolioStack: 'Tecnologías de este portafolio',
+    viewPortfolio: 'Ver este portafolio como proyecto',
     biography: 'Estudio Desarrollo y Gestión de Software en la Universidad Tecnológica de Panamá (UTP) y tengo experiencia en la Autoridad del Canal de Panamá (ACP).',
     contact: 'Contacto',
     downloadCv: 'Descargar CV',
@@ -76,4 +80,5 @@ export class Home {
   private readonly language = inject(LanguageService).language;
   protected readonly copy = computed(() => homeCopy[this.language()]);
   protected readonly featuredProjects = featuredProjects;
+  protected readonly portfolio = portfolioProject;
 }
