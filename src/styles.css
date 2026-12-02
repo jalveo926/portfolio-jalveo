@@ -1,3 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf8f0;
+  --color-ink: #233447;
+  --color-muted: #47596a;
+  --color-accent: #12574f;
+  --color-accent-dark: #0c423c;
+  --color-mist: #e6efe8;
+  --font-display: Georgia, Cambria, 'Times New Roman', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+}
+
+@layer components {
+  .site-width {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .text-link {
+    @apply text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
+  }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold;
+  }
+
+  .button-primary {
+    @apply bg-accent text-white hover:bg-accent-dark;
+  }
+
+  .button-secondary {
+    @apply border border-accent/35 text-accent hover:bg-mist;
+  }
+}

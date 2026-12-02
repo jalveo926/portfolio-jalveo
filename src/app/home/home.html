@@ -1,0 +1,66 @@
+<section class="max-w-4xl pt-16 pb-14 sm:pt-24 sm:pb-20" aria-labelledby="intro-title">
+  <h1 id="intro-title" class="font-display text-4xl leading-tight tracking-tight text-balance sm:text-6xl">
+    Hi, I’m Jesús Alveo. I build backend APIs and work with data.
+  </h1>
+  <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+    I’m a Software Development and Management student at the Technological University of Panama.
+    My projects involve building APIs, working with databases, and connecting applications to
+    real-world data. I’m currently exploring data analysis with Python.
+  </p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a class="button button-primary" routerLink="/" fragment="projects">View projects</a>
+    <a class="button button-secondary" href="https://github.com/jalveo926">View GitHub</a>
+  </div>
+</section>
+
+<section id="projects" class="border-t border-accent/20 py-12 sm:py-16" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="font-display text-4xl tracking-tight">Projects</h2>
+  <article class="mt-7 grid gap-7 rounded-2xl border border-accent/20 bg-white/55 p-5 sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+    <div>
+      <p class="text-sm font-semibold text-accent">ESP32 · FastAPI · PostgreSQL</p>
+      <h3 class="mt-2 font-display text-4xl tracking-tight">AquaSense</h3>
+      <p class="mt-4 max-w-md leading-relaxed text-muted">
+        An IoT system that monitors water levels in two dispensers. Follow a reading from the
+        ultrasonic sensor to the dashboard, where it appears alongside recent readings and pump status.
+      </p>
+      <a class="button button-primary mt-6" routerLink="/projects/aquasense">Read case study</a>
+    </div>
+    <app-aquasense-flow />
+  </article>
+
+  <article class="mt-5 rounded-2xl border border-accent/20 p-5 sm:p-8">
+    <p class="text-sm font-semibold text-accent">External API · Redis</p>
+    <h3 class="mt-2 font-display text-3xl">Weather API</h3>
+    <p class="mt-3 max-w-xl leading-relaxed text-muted">
+      A backend API that retrieves weather data from an external provider and caches responses in
+      Redis to speed up repeated requests.
+    </p>
+    <a class="text-link mt-4 inline-block text-sm font-semibold" href="https://github.com/jalveo926/Weather-API">
+      View Weather API source
+    </a>
+  </article>
+
+  <div class="mt-5 grid gap-5 sm:grid-cols-2">
+    <article class="rounded-xl border border-accent/20 p-5">
+      <h3 class="font-display text-2xl">WalletHub</h3>
+    </article>
+    <article class="rounded-xl border border-accent/20 p-5">
+      <h3 class="font-display text-2xl">.NET Authentication Starter</h3>
+      <p class="mt-2 text-muted">A starter project for authentication in .NET applications.</p>
+    </article>
+  </div>
+</section>
+
+<div class="grid gap-10 border-t border-accent/20 py-12 sm:grid-cols-2 sm:py-16">
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="font-display text-3xl">About</h2>
+    <p class="mt-3 max-w-md leading-relaxed text-muted">
+      I study Software Development and Management at the Technological University of Panama
+      (UTP) and have experience at the Panama Canal Authority (ACP).
+    </p>
+  </section>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="font-display text-3xl">Contact</h2>
+    <a class="text-link mt-3 inline-block font-semibold" href="https://github.com/jalveo926">Jesús Alveo on GitHub</a>
+  </section>
+</div>
