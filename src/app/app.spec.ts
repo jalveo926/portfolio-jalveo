@@ -8,6 +8,7 @@ import { PortfolioTitle } from './portfolio-title';
 describe('App', () => {
   beforeEach(async () => {
     localStorage.removeItem('portfolio-language');
+    localStorage.removeItem('portfolio-theme');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -15,6 +16,12 @@ describe('App', () => {
         { provide: TitleStrategy, useClass: PortfolioTitle },
       ],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    localStorage.removeItem('portfolio-theme');
+    document.documentElement.removeAttribute('data-theme');
   });
 
   it('should create the app', () => {
@@ -97,5 +104,34 @@ describe('App', () => {
       'https://www.coursera.org/account/accomplishments/specialization/YOBMZW72NRO7',
       'https://www.udemy.com/certificate/UC-87cf9a24-1e78-4602-bd44-2258a9758a64/',
     ]);
+  });
+
+  it('follows system theme changes until the visitor switches themes manually', async () => {
+    const media = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal('matchMedia', () => media);
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    expect(button.getAttribute('aria-label')).toBe('Switch to light mode');
+    expect(button.querySelector('circle')).toBeTruthy();
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+
+    media.dispatchEvent(Object.assign(new Event('change'), { matches: false }));
+    await fixture.whenStable();
+    expect(button.getAttribute('aria-label')).toBe('Switch to dark mode');
+    expect(button.querySelector('circle')).toBeNull();
+
+    button.click();
+    await fixture.whenStable();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('portfolio-theme')).toBe('dark');
+    expect(button.querySelector('circle')).toBeTruthy();
+
+    button.click();
+    await fixture.whenStable();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('portfolio-theme')).toBe('light');
+    expect(button.querySelector('circle')).toBeNull();
   });
 });

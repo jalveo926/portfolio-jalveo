@@ -53,6 +53,7 @@ const homeCopy = {
     services: [
       { title: 'APIs de backend', description: 'Diseño endpoints REST y conecto aplicaciones con bases de datos o servicios externos.' },
       { title: 'Paneles e informes', description: 'Convierto los datos de una aplicación en gráficos e informes descargables.' },
+      {title: 'Análisis de datos', description: 'Exploro y analizo datos con Python, incluyendo limpieza, visualización y modelado que representen patrones de impacto para la toma de decisiones.'},
       { title: 'Automatización de tareas', description: 'Desarrollo herramientas en Python para tareas repetitivas, como extraer texto de formularios y exportar los resultados.' },
     ],
     certifications: 'Certificaciones',

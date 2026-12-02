@@ -2,14 +2,14 @@
 @import './motion.css';
 
 @theme {
-  --color-paper: #faf8f0;
-  --color-ink: #233447;
-  --color-muted: #47596a;
-  --color-accent: #12574f;
-  --color-accent-dark: #0c423c;
-  --color-mist: #e6efe8;
-  --color-surface: #ffffff;
-  --color-on-accent: #ffffff;
+  --color-paper: light-dark(#faf8f0, #101a20);
+  --color-ink: light-dark(#233447, #eef5f5);
+  --color-muted: light-dark(#47596a, #b2c5ce);
+  --color-accent: light-dark(#12574f, #91dbc9);
+  --color-accent-dark: light-dark(#0c423c, #b6e9dc);
+  --color-mist: light-dark(#e6efe8, #213b3b);
+  --color-surface: light-dark(#ffffff, #1e2d36);
+  --color-on-accent: light-dark(#ffffff, #102621);
   --font-display: Georgia, Cambria, 'Times New Roman', serif;
 }
 
@@ -18,18 +18,12 @@
     color-scheme: light dark;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-paper: #101a20;
-      --color-ink: #eef5f5;
-      --color-muted: #b2c5ce;
-      --color-accent: #91dbc9;
-      --color-accent-dark: #b6e9dc;
-      --color-mist: #213b3b;
-      --color-surface: #1e2d36;
-      --color-on-accent: #102621;
-    }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
 
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   body {
@@ -59,11 +53,11 @@
   }
 
   .hero-portrait {
-    background: radial-gradient(ellipse at 52% 32%, #eff5ed 10%, #d6e6de 72%);
-
-    @media (prefers-color-scheme: dark) {
-      background: radial-gradient(ellipse at 52% 32%, #476763 10%, #253b43 72%);
-    }
+    background: radial-gradient(
+      ellipse at 52% 32%,
+      light-dark(#eff5ed, #476763) 10%,
+      light-dark(#d6e6de, #253b43) 72%
+    );
   }
 
   .button {

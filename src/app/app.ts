@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LanguageService } from './language';
+import { ThemeService } from './theme';
 
 const navigationCopy = {
   en: {
@@ -12,6 +13,8 @@ const navigationCopy = {
     services: 'Services',
     contact: 'Contact',
     language: 'Site language',
+    switchToLight: 'Switch to light mode',
+    switchToDark: 'Switch to dark mode',
   },
   es: {
     skip: 'Ir al contenido',
@@ -22,6 +25,8 @@ const navigationCopy = {
     services: 'Servicios',
     contact: 'Contacto',
     language: 'Idioma del sitio',
+    switchToLight: 'Cambiar a modo claro',
+    switchToDark: 'Cambiar a modo oscuro',
   },
 } as const;
 
@@ -33,5 +38,6 @@ const navigationCopy = {
 })
 export class App {
   protected readonly locale = inject(LanguageService);
+  protected readonly theme = inject(ThemeService);
   protected readonly copy = computed(() => navigationCopy[this.locale.language()]);
 }
