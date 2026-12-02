@@ -1,19 +1,20 @@
-<article class="py-10 sm:py-16">
-  <a class="text-link text-sm font-semibold" routerLink="/" fragment="projects">All projects</a>
+@let text = copy();
 
-  <header class="mt-8 max-w-3xl">
-    <h1 class="font-display text-4xl leading-tight tracking-tight text-balance sm:text-6xl">
-      AquaSense
+<article class="py-10 sm:py-16">
+  <header class="page-enter max-w-3xl">
+    <a class="text-link text-sm font-semibold" routerLink="/projects">{{ text.allProjects }}</a>
+    <p class="mt-7 text-sm font-semibold text-accent">{{ text.category }}</p>
+    <h1 class="mt-2 font-display text-5xl leading-tight tracking-tight sm:text-7xl">
+      {{ project.name }}
     </h1>
     <p class="mt-2 font-display text-2xl text-ink sm:text-3xl">
-      Water-level monitoring with ESP32 and FastAPI
+      {{ text.subtitle }}
     </p>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-      AquaSense monitors two water dispensers and shows their current water levels, recent readings,
-      and pump status in a dashboard.
+      {{ text.summary }}
     </p>
-    <a class="button button-primary mt-6" href="https://github.com/jalveo926/Sistema_BebederosIOT">
-      View source
+    <a class="button button-primary mt-6" [href]="project.source">
+      {{ text.viewSource }}
     </a>
   </header>
 
@@ -21,11 +22,10 @@
     <img
       class="h-auto w-full rounded-xl border border-accent/20"
       src="assets/AquaSense/DashboardPrincipal.png"
-      alt="AquaSense dashboard with two dispenser cards, a history chart, and pump status"
+      [alt]="text.dashboardAlt"
     >
     <figcaption class="mt-3 text-sm leading-relaxed text-muted">
-      The dashboard shows an earlier reading for Dispenser 1, while Dispenser 2 is waiting for
-      its first reading. The selected history range has no readings.
+      {{ text.dashboardCaption }}
     </figcaption>
   </figure>
 
@@ -34,48 +34,41 @@
 
     <div class="space-y-8">
       <section aria-labelledby="problem-title">
-        <h2 id="problem-title" class="font-display text-3xl">The problem</h2>
+        <h2 id="problem-title" class="font-display text-3xl">{{ text.problemTitle }}</h2>
         <p class="mt-3 leading-relaxed text-muted">
-          The system needed to track water levels in two dispensers, control their pumps locally,
-          and keep a history of readings for later review.
+          {{ text.problem }}
         </p>
       </section>
       <section aria-labelledby="architecture-title">
-        <h2 id="architecture-title" class="font-display text-3xl">How it works</h2>
+        <h2 id="architecture-title" class="font-display text-3xl">{{ text.architectureTitle }}</h2>
         <p class="mt-3 leading-relaxed text-muted">
-          An ESP32 running MicroPython reads two ultrasonic sensors and controls the pumps through
-          relays. It sends measurements over HTTP to FastAPI, which stores them in PostgreSQL.
-          The React dashboard queries FastAPI for current levels, historical readings, and pump status.
+          {{ text.architecture }}
         </p>
       </section>
       <section aria-labelledby="decision-title">
-        <h2 id="decision-title" class="font-display text-3xl">Technical decision</h2>
+        <h2 id="decision-title" class="font-display text-3xl">{{ text.decisionTitle }}</h2>
         <p class="mt-3 leading-relaxed text-muted">
-          Pump control runs on the ESP32. FastAPI handles storing and retrieving measurements so
-          the dashboard can show the latest reading and how the water level changed over time.
-          Each measurement records the sensor ID, distance, water-level percentage, and pump state.
+          {{ text.decision }}
         </p>
       </section>
       <section aria-labelledby="contribution-title">
-        <h2 id="contribution-title" class="font-display text-3xl">My contribution</h2>
+        <h2 id="contribution-title" class="font-display text-3xl">{{ text.contributionTitle }}</h2>
         <p class="mt-3 leading-relaxed text-muted">
-          I built the React dashboard for AquaSense, including the water-level cards, historical
-          charts, and pump status displays. I also contributed to the MicroPython logic that
-          handles sensor readings on the ESP32, using Thonny, and helped plan and assemble
-          the physical prototype.
+          {{ text.contribution }}
         </p>
         <figure class="mt-5 max-w-xs">
           <img
             class="h-auto w-full rounded-xl border border-accent/20"
             src="assets/AquaSense/primeraPrueba.png"
-            alt="Hands assembling the prototype with tubing, wires, and a relay module"
+            [alt]="text.prototypeAlt"
             loading="lazy"
           >
           <figcaption class="mt-3 text-sm leading-relaxed text-muted">
-            The first prototype test setup, with water tubing, wiring, and the relay module.
+            {{ text.prototypeCaption }}
           </figcaption>
         </figure>
       </section>
     </div>
   </div>
+  <app-project-navigation [currentPath]="project.path" />
 </article>

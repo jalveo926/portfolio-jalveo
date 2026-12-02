@@ -1,0 +1,25 @@
+<ul class="motion-stagger grid gap-4 sm:grid-cols-2 sm:gap-5" role="list">
+  @let text = labels();
+  @for (project of projects(); track project.name) {
+    @let copy = language() === 'es' ? project.spanish : project;
+    <li class="project-card flex flex-col rounded-2xl border border-accent/20 bg-surface/60 p-6 sm:p-8">
+      <p class="text-sm font-semibold text-accent">{{ copy.category }}</p>
+      <h3 class="mt-2 font-display text-3xl tracking-tight">{{ project.name }}</h3>
+      <p class="mt-3 max-w-prose leading-relaxed text-muted">{{ copy.summary }}</p>
+      <ul class="mt-5 flex flex-wrap gap-2" [attr.aria-label]="text.technologies">
+        @for (technology of project.stack; track technology) {
+          <li class="rounded-md bg-mist px-2.5 py-1 text-sm text-accent">{{ technology }}</li>
+        }
+      </ul>
+      <div class="mt-auto pt-6">
+        @if (project.path) {
+          <a class="button button-primary" [routerLink]="project.path"
+            [attr.aria-label]="text.readCaseFor(project.name)">{{ text.readCase }}</a>
+        } @else {
+          <a class="button button-secondary" [href]="project.source"
+            [attr.aria-label]="text.viewSourceFor(project.name)">{{ text.viewSource }}</a>
+        }
+      </div>
+    </li>
+  }
+</ul>

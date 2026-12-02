@@ -1,0 +1,45 @@
+@let current = project();
+@let copy = content();
+@let text = labels();
+
+<article class="py-10 sm:pt-14">
+  <header class="page-enter max-w-3xl">
+    <a class="text-link text-sm font-semibold" routerLink="/projects">{{ text.allProjects }}</a>
+    <p class="mt-7 text-sm font-semibold text-accent">{{ copy.category }}</p>
+    <h1 class="mt-2 font-display text-5xl leading-tight tracking-tight sm:text-7xl">{{ current.name }}</h1>
+    <p class="mt-5 max-w-2xl text-xl leading-relaxed text-muted">{{ copy.summary }}</p>
+    <ul class="mt-5 flex flex-wrap gap-2" [attr.aria-label]="text.technologies">
+      @for (technology of current.stack; track technology) {
+        <li class="rounded-md bg-mist px-2.5 py-1 text-sm text-accent">{{ technology }}</li>
+      }
+    </ul>
+    <a class="button button-primary mt-6" [href]="current.source">{{ text.viewSource }}</a>
+  </header>
+
+  <section class="mt-10 max-w-3xl border-t border-accent/20 pt-8" aria-labelledby="problem-title">
+    <h2 id="problem-title" class="font-display text-3xl">{{ text.problem }}</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-muted">{{ copy.problem }}</p>
+  </section>
+
+  <section class="mt-10" aria-labelledby="workflow-title">
+    <h2 id="workflow-title" class="font-display text-3xl">{{ text.workflow }}</h2>
+    <ol class="mt-4 grid gap-3 sm:grid-cols-3" role="list">
+      @for (step of copy.workflow; track $index) {
+        <li class="rounded-xl border border-accent/20 bg-surface/60 p-5">
+          <h3 class="font-semibold text-accent">{{ step.title }}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="motion-reveal mt-10 rounded-2xl bg-mist p-6 sm:p-8" aria-labelledby="detail-title">
+    <h2 id="detail-title" class="font-display text-3xl">{{ copy.technicalDetail.title }}</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-muted">{{ copy.technicalDetail.description }}</p>
+    <a class="text-link mt-4 inline-block font-semibold" [href]="current.technicalDetail.url">
+      {{ copy.technicalDetail.label }}
+    </a>
+  </section>
+
+  <app-project-navigation [currentPath]="current.path" />
+</article>

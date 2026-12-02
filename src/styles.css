@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './motion.css';
 
 @theme {
   --color-paper: #faf8f0;
@@ -7,10 +8,30 @@
   --color-accent: #12574f;
   --color-accent-dark: #0c423c;
   --color-mist: #e6efe8;
+  --color-surface: #ffffff;
+  --color-on-accent: #ffffff;
   --font-display: Georgia, Cambria, 'Times New Roman', serif;
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #101a20;
+      --color-ink: #eef5f5;
+      --color-muted: #b2c5ce;
+      --color-accent: #91dbc9;
+      --color-accent-dark: #b6e9dc;
+      --color-mist: #213b3b;
+      --color-surface: #1e2d36;
+      --color-on-accent: #102621;
+    }
+
+  }
+
   body {
     @apply bg-paper text-ink antialiased;
   }
@@ -33,12 +54,24 @@
     @apply text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
   }
 
+  .nav-current {
+    @apply decoration-accent decoration-2;
+  }
+
+  .hero-portrait {
+    background: radial-gradient(ellipse at 52% 32%, #eff5ed 10%, #d6e6de 72%);
+
+    @media (prefers-color-scheme: dark) {
+      background: radial-gradient(ellipse at 52% 32%, #476763 10%, #253b43 72%);
+    }
+  }
+
   .button {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold;
   }
 
   .button-primary {
-    @apply bg-accent text-white hover:bg-accent-dark;
+    @apply bg-accent text-on-accent hover:bg-accent-dark;
   }
 
   .button-secondary {

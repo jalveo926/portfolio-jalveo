@@ -1,66 +1,96 @@
-<section class="max-w-4xl pt-16 pb-14 sm:pt-24 sm:pb-20" aria-labelledby="intro-title">
-  <h1 id="intro-title" class="font-display text-4xl leading-tight tracking-tight text-balance sm:text-6xl">
-    Hi, I’m Jesús Alveo. I build backend APIs and work with data.
-  </h1>
-  <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-    I’m a Software Development and Management student at the Technological University of Panama.
-    My projects involve building APIs, working with databases, and connecting applications to
-    real-world data. I’m currently exploring data analysis with Python.
-  </p>
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a class="button button-primary" routerLink="/" fragment="projects">View projects</a>
-    <a class="button button-secondary" href="https://github.com/jalveo926">View GitHub</a>
+@let text = copy();
+
+<section class="page-enter grid gap-8 pt-10 pb-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-center lg:gap-12 lg:pb-14" aria-labelledby="intro-title">
+  <div>
+    <h1 id="intro-title" class="font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] tracking-tight text-balance">
+      <span class="mb-3 block font-sans text-lg font-semibold tracking-normal text-accent">{{ text.greeting }}</span>
+      {{ text.headline }}
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+      {{ text.introduction }}
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a class="button button-primary" routerLink="/" fragment="projects">{{ text.viewProjects }}</a>
+      <a class="button button-secondary" href="https://github.com/jalveo926">{{ text.viewGitHub }}</a>
+      <a class="button button-secondary" href="https://www.linkedin.com/in/jalveo926/">LinkedIn</a>
+      <a class="button button-secondary" href="assets/Jesus_Alveo_CV_Harvard.pdf" download="Jesus-Alveo-CV.pdf">{{ text.downloadCv }}</a>
+    </div>
+  </div>
+
+  <div class="hero-portrait relative hidden aspect-square overflow-hidden rounded-t-full rounded-b-3xl border border-accent/15 lg:block">
+    <img class="absolute top-0 -left-[22%] h-auto w-[130%] max-w-none" src="assets/fotoSinFondo.png" alt="Jesús Alveo" width="1254" height="1254">
   </div>
 </section>
 
-<section id="projects" class="border-t border-accent/20 py-12 sm:py-16" aria-labelledby="projects-title">
-  <h2 id="projects-title" class="font-display text-4xl tracking-tight">Projects</h2>
-  <article class="mt-7 grid gap-7 rounded-2xl border border-accent/20 bg-white/55 p-5 sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-    <div>
-      <p class="text-sm font-semibold text-accent">ESP32 · FastAPI · PostgreSQL</p>
-      <h3 class="mt-2 font-display text-4xl tracking-tight">AquaSense</h3>
-      <p class="mt-4 max-w-md leading-relaxed text-muted">
-        An IoT system that monitors water levels in two dispensers. Follow a reading from the
-        ultrasonic sensor to the dashboard, where it appears alongside recent readings and pump status.
+<section id="projects" class="border-t border-accent/20 py-10 sm:py-12" aria-labelledby="projects-title">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+    <h2 id="projects-title" class="font-display text-4xl tracking-tight sm:text-5xl">{{ text.featured }}</h2>
+    <a class="text-link min-h-11 content-center text-sm font-semibold" routerLink="/projects">{{ text.allProjects }}</a>
+  </div>
+  <app-project-grid [projects]="featuredProjects" />
+  <p class="mt-6 text-sm text-muted">
+    {{ text.explore }} <a class="text-link font-semibold" routerLink="/projects/aquasense">AquaSense</a>,
+    {{ text.aquaSense }}
+  </p>
+</section>
+
+<section id="certifications" class="border-t border-accent/20 py-10 sm:py-12" aria-labelledby="certifications-title">
+  <h2 id="certifications-title" class="mb-5 font-display text-4xl tracking-tight sm:text-5xl">
+    {{ text.certifications }}
+  </h2>
+  <div class="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-5">
+    <article class="flex flex-col rounded-2xl bg-[#0c423c] p-6 text-white sm:p-8">
+      <p class="text-sm font-semibold text-[#e6efe8]">
+        Google · Coursera · <time datetime="2025-01">{{ text.cybersecurityDate }}</time>
       </p>
-      <a class="button button-primary mt-6" routerLink="/projects/aquasense">Read case study</a>
-    </div>
-    <app-aquasense-flow />
-  </article>
-
-  <article class="mt-5 rounded-2xl border border-accent/20 p-5 sm:p-8">
-    <p class="text-sm font-semibold text-accent">External API · Redis</p>
-    <h3 class="mt-2 font-display text-3xl">Weather API</h3>
-    <p class="mt-3 max-w-xl leading-relaxed text-muted">
-      A backend API that retrieves weather data from an external provider and caches responses in
-      Redis to speed up repeated requests.
-    </p>
-    <a class="text-link mt-4 inline-block text-sm font-semibold" href="https://github.com/jalveo926/Weather-API">
-      View Weather API source
-    </a>
-  </article>
-
-  <div class="mt-5 grid gap-5 sm:grid-cols-2">
-    <article class="rounded-xl border border-accent/20 p-5">
-      <h3 class="font-display text-2xl">WalletHub</h3>
+      <h3 class="mt-3 max-w-lg font-display text-3xl leading-tight tracking-tight sm:text-4xl">{{ text.cybersecurityTitle }}</h3>
+      <p class="mt-3 max-w-lg leading-relaxed text-[#e6efe8]">{{ text.cybersecurityDescription }}</p>
+      <div class="mt-auto pt-6">
+        <a class="button bg-[#faf8f0] text-[#0c423c] hover:bg-[#e6efe8] focus-visible:outline-white"
+          href="https://www.coursera.org/account/accomplishments/specialization/YOBMZW72NRO7">
+          {{ text.courseraCredential }}
+        </a>
+      </div>
     </article>
-    <article class="rounded-xl border border-accent/20 p-5">
-      <h3 class="font-display text-2xl">.NET Authentication Starter</h3>
-      <p class="mt-2 text-muted">A starter project for authentication in .NET applications.</p>
+    <article class="flex flex-col rounded-2xl border border-accent/20 bg-surface/60 p-6 sm:p-8">
+      <p class="text-sm font-semibold text-accent">
+        Udemy · <time datetime="2026-01">{{ text.dockerDate }}</time>
+      </p>
+      <h3 class="mt-3 font-display text-2xl leading-tight tracking-tight sm:text-3xl">{{ text.dockerTitle }}</h3>
+      <p class="mt-3 leading-relaxed text-muted">{{ text.dockerDescription }}</p>
+      <div class="mt-auto pt-6">
+        <a class="button button-secondary" href="https://www.udemy.com/certificate/UC-87cf9a24-1e78-4602-bd44-2258a9758a64/">
+          {{ text.udemyCredential }}
+        </a>
+      </div>
     </article>
   </div>
+</section>
+
+<section id="services" class="border-t border-accent/20 py-10 sm:py-12" aria-labelledby="services-title">
+  <h2 id="services-title" class="mb-5 font-display text-4xl tracking-tight sm:text-5xl">{{ text.servicesTitle }}</h2>
+  <ul class="grid gap-4 sm:grid-cols-3" role="list">
+    @for (service of text.services; track service.title) {
+      <li class="rounded-xl border border-accent/20 bg-surface/60 p-5">
+        <h3 class="font-semibold text-ink">{{ service.title }}</h3>
+        <p class="mt-2 leading-relaxed text-muted">{{ service.description }}</p>
+      </li>
+    }
+  </ul>
 </section>
 
 <div class="grid gap-10 border-t border-accent/20 py-12 sm:grid-cols-2 sm:py-16">
   <section id="about" aria-labelledby="about-title">
-    <h2 id="about-title" class="font-display text-3xl">About</h2>
+    <h2 id="about-title" class="font-display text-3xl">{{ text.about }}</h2>
     <p class="mt-3 max-w-md leading-relaxed text-muted">
-      I study Software Development and Management at the Technological University of Panama
-      (UTP) and have experience at the Panama Canal Authority (ACP).
+      {{ text.biography }}
     </p>
   </section>
   <section id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="font-display text-3xl">Contact</h2>
-    <a class="text-link mt-3 inline-block font-semibold" href="https://github.com/jalveo926">Jesús Alveo on GitHub</a>
+    <h2 id="contact-title" class="font-display text-3xl">{{ text.contact }}</h2>
+    <div class="mt-3 flex flex-wrap gap-5 font-semibold">
+      <a class="text-link" href="https://www.linkedin.com/in/jalveo926/">LinkedIn</a>
+      <a class="text-link" href="https://github.com/jalveo926">GitHub</a>
+    </div>
   </section>
 </div>
